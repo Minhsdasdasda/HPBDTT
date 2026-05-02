@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 生日快乐</title>
+  <meta name="description" content="Trang chúc mừng sinh nhật " />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&family=Cinzel+Decorative:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════ VIDEO BACKGROUND ═══════════════ -->
+  <div id="video-bg">
+    <video id="bg-video" autoplay muted loop playsinline>
+      <!-- Đổi tên một trong 3 video của bạn thành video.mp4 và đặt vào cùng thư mục -->
+      <!-- Hoặc giữ tên gốc và sửa đường dẫn bên dưới nhé -->
+      <source src="video.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- ═══════════════ FLOATING PETALS (always on) ═══════════════ -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- ═══════════════ INTRO SCREEN ═══════════════ -->
+  <div id="intro-screen">
+    <div class="chinese-border-top"></div>
+
+    <!-- Dragon decorations — fixed to screen corners, not inside content flow -->
+    <div class="dragon-deco top-left">龍</div>
+    <div class="dragon-deco top-right">鳳</div>
+    <div class="dragon-deco bot-left">春</div>
+    <div class="dragon-deco bot-right">花</div>
+
+    <div class="intro-content">
+      <div class="intro-title-wrap">
+        <p class="subtitle-cn">願此刻如花，只為你而開</p>
+        <h1 class="main-title">芳辰快樂</h1>
+        <p class="subtitle-vi">Chúc Mừng Sinh Nhật</p>
+      </div>
+
+      <div class="red-seal">壽</div>
+
+      <button id="start-btn" aria-label="Bắt đầu">
+        <span class="btn-play">&#9654;</span>
+        <div class="btn-ripple"></div>
+      </button>
+
+      <p class="hint-text">✦ Nhấn để mở ✦</p>
+    </div>
+
+    <!-- Fullscreen button (intro screen) -->
+    <button id="fullscreen-btn-intro" title="Toàn màn hình" aria-label="Toàn màn hình">
+      <span class="fs-icon-inner">⛶</span>
+    </button>
+
+    <div class="chinese-border-bottom"></div>
+  </div>
+
+  <!-- ═══════════════ CELEBRATION SCREEN ═══════════════ -->
+  <div id="celebration-screen" class="hidden">
+
+    <!-- Lantern canvas (3D floating lanterns) -->
+    <canvas id="lantern-canvas"></canvas>
+
+    <!-- Fireworks canvas -->
+    <canvas id="firework-canvas"></canvas>
+
+    <!-- 3-column layout wrapper -->
+    <div class="celeb-grid">
+
+      <!-- LEFT 2/3: photo + messages -->
+      <div class="celeb-content">
+        <div class="top-ornament">
+          <span class="ornament-line"></span>
+          <span class="ornament-icon">✦ 壽 ✦</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <!-- Subject photo -->
+        <div class="photo-frame-wrap" id="photo-wrap">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img id="subject-photo" src="photo.jpg" alt="Người được chúc mừng"
+                onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex'" />
+              <div id="photo-placeholder">
+                <span class="placeholder-icon">🌸</span>
+                <span class="placeholder-text">Thêm ảnh vào<br /><code>photo.jpg</code></span>
+              </div>
+            </div>
+            <div class="photo-glow"></div>
+            <div class="photo-corner tl"></div>
+            <div class="photo-corner tr"></div>
+            <div class="photo-corner bl"></div>
+            <div class="photo-corner br"></div>
+          </div>
+        </div>
+
+        <!-- Birthday messages -->
+        <div class="messages-wrap">
+
+          <div class="msg-line" id="msg1">
+            <span class="msg-cn">芳辰快樂，笑靨如花</span>
+          </div>
+
+          <div class="msg-line msg-flip" id="msg2">
+            <span class="flip-cn">願你生辰歡笑，幸福滿懷 🌸</span>
+            <span class="flip-vi">Chúc bạn sinh nhật thật vui vẻ và hạnh phúc 🌸</span>
+          </div>
+
+          <div class="msg-line msg-flip" id="msg3">
+            <span class="flip-cn">願你青春永駐，容顏如今日般美麗 </span>
+            <span class="flip-vi">Mãi mãi xinh đẹp, rạng rỡ như ngày hôm nay </span>
+          </div>
+
+          <div class="msg-line msg-flip" id="msg4">
+            <span class="flip-cn">願你所有心願，皆能如期成真 💫</span>
+            <span class="flip-vi">Mọi ước mơ đều thành hiện thực 💫</span>
+          </div>
+
+          <div class="msg-line" id="msg5">
+            <span class="msg-cn">願你如花似玉，歲月靜好，笑顏常開</span>
+          </div>
+
+        </div>
+
+        <div class="bottom-ornament">
+          <span class="ornament-line"></span>
+          <span class="ornament-icon">✦ 福 ✦</span>
+          <span class="ornament-line"></span>
+        </div>
+      </div>
+
+      <!-- RIGHT 1/3: cake + label -->
+      <div class="cake-panel">
+        <!-- ══ Chinese Birthday Cake ══ -->
+        <div id="bday-cake">
+          <!-- Candles -->
+          <div class="cake-candles">
+            <div class="candle c-short"><div class="flame"></div></div>
+            <div class="candle c-tall"> <div class="flame"></div></div>
+            <div class="candle c-mid">  <div class="flame"></div></div>
+            <div class="candle c-tall"> <div class="flame"></div></div>
+            <div class="candle c-short"><div class="flame"></div></div>
+          </div>
+
+          <!-- Tier 1 — top -->
+          <div class="cake-tier tier-top">
+            <span class="tier-ruyi tier-ruyi-l">❧</span>
+            <span class="tier-char">喜</span>
+            <span class="tier-ruyi tier-ruyi-r">❧</span>
+          </div>
+
+          <!-- Tier 2 — middle -->
+          <div class="cake-tier tier-mid">
+            <div class="tier-row">
+              <span class="tier-dot"></span>
+              <span class="tier-char">壽</span>
+              <span class="tier-dot"></span>
+            </div>
+            <div class="tier-wave"></div>
+          </div>
+
+          <!-- Tier 3 — bottom -->
+          <div class="cake-tier tier-bot">
+            <div class="tier-row">
+              <span class="tier-sub">福</span>
+              <span class="tier-sub-sep">·</span>
+              <span class="tier-sub">祿</span>
+              <span class="tier-sub-sep">·</span>
+              <span class="tier-sub">壽</span>
+            </div>
+            <div class="tier-wave"></div>
+          </div>
+
+          <!-- Golden plate -->
+          <div class="cake-plate"></div>
+
+          <!-- Ambient glow -->
+          <div class="cake-aura"></div>
+        </div>
+
+        <!-- Label under cake -->
+        <p class="cake-label">生日快樂<br /><span class="cake-label-name">Thu Trang</span></p>
+      </div>
+
+    </div><!-- /celeb-grid -->
+
+    <!-- Music control -->
+    <button id="music-btn" title="Bật/Tắt nhạc">
+      <span id="music-icon">🔊</span>
+    </button>
+
+    <!-- Fullscreen button (celebration screen) -->
+    <button id="fullscreen-btn" title="Toàn màn hình" aria-label="Toàn màn hình">
+      <span id="fs-icon">⛶</span>
+    </button>
+
+  </div>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="lanterns.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="petals.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
